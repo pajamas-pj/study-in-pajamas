@@ -5,6 +5,7 @@ import com.pajamas.api.dto.user.LoginUserDTO;
 import com.pajamas.user.domain.dto.SignFormDTO;
 import com.pajamas.user.domain.po.User;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.pajamas.user.domain.vo.UserVO;
 
 /**
  * <p>
@@ -19,4 +20,6 @@ public interface IUserService extends IService<User> {
     LoginUserDTO queryUserDetail(LoginFormDTO loginDTO);
 
     void sign(SignFormDTO signDTO);
+
+    UserVO queryUserMe();
 }

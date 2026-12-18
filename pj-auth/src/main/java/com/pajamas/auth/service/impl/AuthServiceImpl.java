@@ -73,7 +73,7 @@ public class AuthServiceImpl implements IAuthService {
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken", refreshToken)
                 .httpOnly(true)           // 防止 XSS 攻击
                 .secure(true)             // 生产环境必须 true（HTTPS）
-                .path("/auth") // 限制接口发送
+                .path("/as/auth") // 限制接口发送
                 .maxAge(jwtProperties.getRefreshTokenTTL())
                 .sameSite("Strict")       // 防止 CSRF
                 .build();
@@ -119,7 +119,7 @@ public class AuthServiceImpl implements IAuthService {
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken", newRefreshToken)
                 .httpOnly(true)           // 防止 XSS 攻击
                 .secure(true)             // 生产环境必须 true（HTTPS）
-                .path("/auth") // 限制接口发送
+                .path("/as/auth") // 限制接口发送
                 .maxAge(jwtProperties.getRefreshTokenTTL())
                 .sameSite("Strict")       // 防止 CSRF
                 .build();
@@ -140,7 +140,7 @@ public class AuthServiceImpl implements IAuthService {
         // 3. 清除客户端 Cookie
         ResponseCookie clearCookie = ResponseCookie.from("refreshToken", "")
                 .httpOnly(true)
-                .path("/auth")
+                .path("/as/auth")
                 .maxAge(0)
                 .build();
         response.addHeader(HttpHeaders.SET_COOKIE, clearCookie.toString());

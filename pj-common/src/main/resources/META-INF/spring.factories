@@ -3,4 +3,5 @@ org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   com.pajamas.common.config.MvcConfig,\
   com.pajamas.common.config.JsonConfig,\
   com.pajamas.common.config.redisson.RedissonConfig,\
-  com.pajamas.common.config.mq.MqConfig
+  com.pajamas.common.config.mq.MqConfig,\
+  com.pajamas.common.config.xxljob.XxlJobConfig

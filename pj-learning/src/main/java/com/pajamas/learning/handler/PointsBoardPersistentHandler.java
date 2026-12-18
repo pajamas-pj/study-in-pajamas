@@ -59,8 +59,8 @@ public class PointsBoardPersistentHandler {
         // 3.2. 查询数据
         int index = XxlJobHelper.getShardIndex();
         int total = XxlJobHelper.getShardTotal();
-        int pageNo = 1;
-        int pageSize = 1000;
+        int pageNo = index + 1;
+        int pageSize = 1000;//测试用10
         while (true) {
             List<PointsBoard> boardList = pointsBoardService.queryCurrentBoardList(key, pageNo, pageSize);
             if (CollUtils.isEmpty(boardList)) {

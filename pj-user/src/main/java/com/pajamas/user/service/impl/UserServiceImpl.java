@@ -6,8 +6,11 @@ import com.pajamas.api.dto.user.LoginFormDTO;
 import com.pajamas.api.dto.user.LoginUserDTO;
 import com.pajamas.common.exceptions.BadRequestException;
 import com.pajamas.common.exceptions.ForbiddenException;
+import com.pajamas.common.utils.BeanUtils;
+import com.pajamas.common.utils.UserContext;
 import com.pajamas.user.domain.dto.SignFormDTO;
 import com.pajamas.user.domain.po.User;
+import com.pajamas.user.domain.vo.UserVO;
 import com.pajamas.user.enums.UserStatus;
 import com.pajamas.user.mapper.UserMapper;
 import com.pajamas.user.service.IUserService;
@@ -68,6 +71,19 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         user.setCellphone(signDTO.getCellphone());
         user.setPassword(passwordEncoder.encode(signDTO.getPassword()));
         save(user);
+    }
+
+    @Override
+    public UserVO queryUserMe() {
+        //1.获取用户id
+        Long userId = UserContext.getUser();
+
+        User user = lambdaQuery().eq(User::getId, userId).one();
+
+        if(user == null)
+            throw new BadRequestException("用户不存在");
+
+        return BeanUtils.copyBean(user, UserVO.class);
     }
 
     public User loginByPw(LoginFormDTO loginDTO) {

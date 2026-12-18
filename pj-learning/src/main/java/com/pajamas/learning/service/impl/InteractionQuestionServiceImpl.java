@@ -103,20 +103,20 @@ public class InteractionQuestionServiceImpl extends ServiceImpl<InteractionQuest
             return PageDTO.empty(page);
         }
         //3.根据id查询提问者信息和最近一次回答信息
-        //3.1.根据id查询提问者id和最近一次回答者id
+        //3.1.根据id查询提问者id和最近一次回答id
         HashSet<Long> userIds = new HashSet<>();
-        HashSet<Long> answerUserIds = new HashSet<>();
+        HashSet<Long> answerIds = new HashSet<>();
         for(InteractionQuestion q : records){
             if(!q.getAnonymity()){//只查询非匿名用户
                 userIds.add(q.getUserId());
             }
-            answerUserIds.add(q.getLatestAnswerId());
+            answerIds.add(q.getLatestAnswerId());
         }
         //3.2.根据id查询最近一次回答信息
-        answerUserIds.remove(null);
-        Map<Long, InteractionReply> replyMap = new HashMap<>(answerUserIds.size());
-        if(!CollUtils.isEmpty(answerUserIds)){
-            List<InteractionReply> replies = replyService.listByIds(answerUserIds);
+        answerIds.remove(null);
+        Map<Long, InteractionReply> replyMap = new HashMap<>(answerIds.size());
+        if(!CollUtils.isEmpty(answerIds)){
+            List<InteractionReply> replies = replyService.listByIds(answerIds);
             for(InteractionReply r : replies){
                 replyMap.put(r.getId(), r);
                 if(!r.getAnonymity()){
@@ -127,7 +127,7 @@ public class InteractionQuestionServiceImpl extends ServiceImpl<InteractionQuest
         //3.3.根据id查询提问者信息
         userIds.remove(null);
         Map<Long, UserDTO> userMap = new HashMap<>(userIds.size());
-        if(!CollUtils.isEmpty(answerUserIds)){
+        if(!CollUtils.isEmpty(userIds)){
             List<UserDTO> users = userClient.queryUserByIds(userIds);
             userMap = users.stream().collect(Collectors.toMap(UserDTO::getId, u -> u));
         }

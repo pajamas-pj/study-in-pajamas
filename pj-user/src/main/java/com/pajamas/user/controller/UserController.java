@@ -4,6 +4,7 @@ package com.pajamas.user.controller;
 import com.pajamas.api.dto.user.LoginFormDTO;
 import com.pajamas.api.dto.user.LoginUserDTO;
 import com.pajamas.user.domain.dto.SignFormDTO;
+import com.pajamas.user.domain.vo.UserVO;
 import com.pajamas.user.service.IUserService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -40,5 +41,9 @@ public class UserController {
         return userService.queryUserDetail(loginDTO);
     }
 
-
+    @ApiOperation("查询用户信息")
+    @PostMapping("/me")
+    public UserVO queryUserMe(){
+        return userService.queryUserMe();
+    }
 }
